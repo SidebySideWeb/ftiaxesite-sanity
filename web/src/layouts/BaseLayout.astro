@@ -13,9 +13,17 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  ogImage?: string
+  ogType?: 'website' | 'article'
 }
 
-const {title, description, noindex = false} = Astro.props
+const {
+  title,
+  description,
+  noindex = false,
+  ogImage,
+  ogType = 'website',
+} = Astro.props
 const locale: Locale = Astro.locals.locale ?? DEFAULT_LOCALE
 const siteOrigin = resolveSiteOrigin(Astro.site)
 const publicPath = Astro.locals.publicPath || Astro.url.pathname
@@ -33,6 +41,13 @@ const pageDescription =
   (locale === 'en'
     ? 'A professional website for small businesses, from €490. Send us your details and see your site online within 48 hours of receiving your material.'
     : 'Επαγγελματική ιστοσελίδα για μικρές επιχειρήσεις, από 490 €. Στείλε τα στοιχεία σου και δες το site σου online σε 48 ώρες από την παραλαβή του υλικού.')
+
+const defaultOg = `${siteOrigin}/images/home-hero.jpg`
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : new URL(ogImage, `${siteOrigin}/`).href
+  : defaultOg
 ---
 
 <!doctype html>
@@ -42,18 +57,25 @@ const pageDescription =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#13232E" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="el" href={alternateEl} />
     <link rel="alternate" hreflang="en" href={alternateEn} />
     <link rel="alternate" hreflang="x-default" href={alternateEl} />
-    {noindex ? <meta name="robots" content="noindex,nofollow" /> : null}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={ogLocale(locale)} />
     <meta property="og:locale:alternate" content={ogLocale(locale === 'en' ? 'el' : 'en')} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="ftiaxesite.gr" />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/ftiaxesite-favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -77,6 +99,9 @@ const pageDescription =
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">
+      {locale === 'en' ? 'Skip to main content' : 'Μετάβαση στο περιεχόμενο'}
+    </a>
     <Analytics placement="body" />
     <slot />
     <CookieConsent />
@@ -109,3 +134,25 @@ const pageDescription =
     </script>
   </body>
 </html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 10000;
+    padding: 10px 14px;
+    background: #13232e;
+    color: #f4f6f3;
+    border-radius: 8px;
+    font: 600 0.9rem/1.2 'Commissioner', system-ui, sans-serif;
+    text-decoration: none;
+    transform: translateY(-160%);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #f0b429;
+    outline-offset: 2px;
+  }
+</style>

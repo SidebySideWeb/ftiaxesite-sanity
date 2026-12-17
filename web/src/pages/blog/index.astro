@@ -8,12 +8,17 @@ import {DEFAULT_LOCALE, localizeHref, t, type Locale} from '../../lib/locale'
 
 const locale: Locale = Astro.locals.locale ?? DEFAULT_LOCALE
 const [home, posts] = await Promise.all([fetchHomePage(), fetchPosts()])
+const title = locale === 'en' ? 'Blog | ftiaxesite.gr' : 'Blog | ftiaxesite.gr'
+const description =
+  locale === 'en'
+    ? 'Articles on building websites for small businesses in Greece — pricing, timelines, and practical tips from ftiaxesite.gr.'
+    : 'Άρθρα για κατασκευή ιστοσελίδων για μικρές επιχειρήσεις στην Ελλάδα — τιμές, χρόνοι παράδοσης και πρακτικές συμβουλές από το ftiaxesite.gr.'
 ---
 
-<BaseLayout title="Blog | ftiaxesite.gr">
+<BaseLayout title={title} description={description}>
   <div class="ftx" id="top">
     <Header />
-    <main class="wrap page-main">
+    <main id="main" class="wrap page-main">
       <span class="eyebrow"><i><b></b><b></b></i>{t(home?.workEyebrow, locale) || 'Blog'}</span>
       <h1>Blog</h1>
       {home?.workIntro ? <p class="page-lead">{t(home.workIntro, locale)}</p> : null}

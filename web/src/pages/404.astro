@@ -10,7 +10,7 @@ const locale: Locale = Astro.locals.locale ?? DEFAULT_LOCALE
 <BaseLayout title="404 | ftiaxesite.gr" noindex={true}>
   <div class="ftx" id="top">
     <Header />
-    <main class="wrap page-main">
+    <main id="main" class="wrap page-main">
       <h1>{locale === 'en' ? 'Page not found' : 'Η σελίδα δεν βρέθηκε'}</h1>
       <p>
         {

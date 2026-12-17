@@ -3,7 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import Header from '../../components/ftx/Header.astro'
 import Footer from '../../components/ftx/Footer.astro'
 import {PortableText} from 'astro-portabletext'
-import {fetchPostBySlug} from '../../lib/sanity'
+import {fetchPostBySlug, imageUrl} from '../../lib/sanity'
+import {buildCanonicalUrl, resolveSiteOrigin} from '../../lib/site-url'
 import {DEFAULT_LOCALE, localizeHref, t, type Locale} from '../../lib/locale'
 
 export const prerender = false
@@ -19,12 +20,47 @@ if (!post) {
 const body = (locale === 'en' ? post.body?.en : post.body?.el) ?? post.body?.el ?? post.body?.en ?? []
 const seoTitle = t(post.seoTitle, locale) || t(post.title, locale)
 const seoDescription = t(post.seoDescription, locale) || t(post.excerpt, locale)
+const siteOrigin = resolveSiteOrigin(Astro.site)
+const publicPath = Astro.locals.publicPath || Astro.url.pathname
+const canonical = buildCanonicalUrl(publicPath, siteOrigin)
+const ogImage = imageUrl(post.mainImage, 1200) || undefined
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t(post.title, locale),
+  description: seoDescription,
+  datePublished: post.publishedAt,
+  mainEntityOfPage: canonical,
+  image: ogImage ? [ogImage] : undefined,
+  author: {
+    '@type': 'Organization',
+    name: 'ftiaxesite.gr',
+    url: siteOrigin,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ftiaxesite.gr',
+    url: siteOrigin,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteOrigin}/ftiaxesite-favicon.svg`,
+    },
+  },
+  inLanguage: locale === 'en' ? 'en' : 'el',
+}
 ---
 
-<BaseLayout title={`${seoTitle} | ftiaxesite.gr`} description={seoDescription}>
+<BaseLayout
+  title={`${seoTitle} | ftiaxesite.gr`}
+  description={seoDescription}
+  ogType="article"
+  ogImage={ogImage}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <div class="ftx" id="top">
     <Header />
-    <main class="wrap page-main page-prose">
+    <main id="main" class="wrap page-main page-prose">
       <article>
         <h1>{t(post.title, locale)}</h1>
         {post.excerpt ? <p class="page-lead">{t(post.excerpt, locale)}</p> : null}

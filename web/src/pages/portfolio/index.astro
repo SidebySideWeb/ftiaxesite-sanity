@@ -8,12 +8,20 @@ import {DEFAULT_LOCALE, t, type Locale} from '../../lib/locale'
 const locale: Locale = Astro.locals.locale ?? DEFAULT_LOCALE
 const [home, projects] = await Promise.all([fetchHomePage(), fetchProjects()])
 const heading = t(home?.workHeading, locale)
+const description =
+  t(home?.workIntro, locale) ||
+  (locale === 'en'
+    ? 'Real websites we have built for restaurants, villas, trades and clubs across Greece.'
+    : 'Πραγματικές ιστοσελίδες που έχουμε φτιάξει για εστίαση, βίλες, τεχνίτες και συλλόγους στην Ελλάδα.')
 ---
 
-<BaseLayout title={heading ? `${heading} | ftiaxesite.gr` : undefined}>
+<BaseLayout
+  title={heading ? `${heading} | ftiaxesite.gr` : locale === 'en' ? 'Work | ftiaxesite.gr' : 'Έργα | ftiaxesite.gr'}
+  description={description}
+>
   <div class="ftx" id="top">
     <Header />
-    <main class="wrap page-main">
+    <main id="main" class="wrap page-main">
       <span class="eyebrow"><i><b></b><b></b></i>{t(home?.workEyebrow, locale) || 'Portfolio'}</span>
       <h1>{heading || (locale === 'en' ? 'Work' : 'Έργα')}</h1>
       {home?.workIntro ? <p class="page-lead">{t(home.workIntro, locale)}</p> : null}

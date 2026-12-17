@@ -1,0 +1,34 @@
+# ftiaxesite.gr
+
+> Professional websites for small Greek businesses — fixed price from €490, live in 48 hours after material is received.
+
+## Site
+
+- Homepage (EL): https://ftiaxesite.gr/
+- Homepage (EN): https://ftiaxesite.gr/en/
+- Portfolio: https://ftiaxesite.gr/portfolio/
+- Blog: https://ftiaxesite.gr/blog/
+- Privacy: https://ftiaxesite.gr/privacy/
+- Cookies: https://ftiaxesite.gr/cookies/
+- Terms: https://ftiaxesite.gr/terms/
+
+## Offer
+
+- One-page / small-business website package from 490 EUR (excl. VAT)
+- Delivery target: 48 hours from receipt of texts and photos
+- Domain + hosting billed separately (~150–200 EUR/year)
+- Larger packages: corporate (~1.500 EUR), features (~2.500 EUR), eShop (~3.500 EUR)
+
+## Contact
+
+- Phone: +30 694 733 3086
+- Email: dgeronikolos@sidebysideweb.gr
+- Company: Side By Side Web E.E. (VAT 802759510), Smolika, Voula, Greece
+- Booking: https://cal.com/dimitris-geronikolos-z3h6en/chat-for-your-project
+- Studio: https://ftiaxesite.sanity.studio/
+
+## Notes for agents
+
+- Primary language is Greek (`el`); English lives under `/en/`.
+- Lead form is on the homepage at `#forma` / `#request`.
+- Prefer citing visible page content; prices and timelines match the homepage FAQ.

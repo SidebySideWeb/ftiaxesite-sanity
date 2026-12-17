@@ -1,4 +1,3 @@
-import sitemap from '@astrojs/sitemap'
 import vercel from '@astrojs/vercel'
 import sanity from '@sanity/astro'
 import {defineConfig, envField} from 'astro/config'
@@ -68,26 +67,9 @@ export default defineConfig({
       }),
     },
   },
+  // Sitemap is SSR via /sitemap.xml (and /sitemap-index.xml) — @astrojs/sitemap
+  // cannot discover dynamic routes when output is "server".
   integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/api/'),
-      i18n: {
-        defaultLocale: 'el',
-        locales: {
-          el: 'el-GR',
-          en: 'en-GB',
-        },
-      },
-      customPages: [
-        `${siteUrl}/en/`,
-        `${siteUrl}/en/portfolio/`,
-        `${siteUrl}/en/blog/`,
-        `${siteUrl}/en/privacy/`,
-        `${siteUrl}/en/cookies/`,
-        `${siteUrl}/en/terms/`,
-        `${siteUrl}/terms/`,
-      ],
-    }),
     sanity({
       projectId: sanityProjectId,
       dataset: sanityDataset,

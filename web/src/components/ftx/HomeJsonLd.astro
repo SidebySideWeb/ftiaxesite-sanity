@@ -20,44 +20,94 @@ const {siteOrigin, locale} = Astro.props
 const faq = getLocaleBlock('faq', locale, Astro.locals.homeContent)
 const meta = getLocaleBlock('meta', locale, Astro.locals.homeContent)
 
+function stripHtml(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const legalName = locale === 'en' ? COMPANY_NAME_EN : COMPANY_NAME_EL
+const street = locale === 'en' ? ADDRESS_EN : ADDRESS_EL
+const offerName = locale === 'en' ? 'Website in 48 hours' : 'Ιστοσελίδα σε 48 ώρες'
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteOrigin}/#organization`,
+  name: 'ftiaxesite.gr',
+  legalName,
+  url: siteOrigin,
+  logo: `${siteOrigin}/ftiaxesite-favicon.svg`,
+  email: EMAIL,
+  telephone: PHONE,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: street,
+    addressLocality: locale === 'en' ? 'Voula' : 'Βούλα',
+    addressCountry: 'GR',
+  },
+  sameAs: ['https://sidebysideweb.gr'],
+}
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  name: 'ftiaxesite.gr',
+  url: siteOrigin,
+  inLanguage: locale === 'en' ? 'en' : 'el',
+  publisher: {'@id': `${siteOrigin}/#organization`},
+  description: meta.description,
+}
+
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': `${siteOrigin}/#localbusiness`,
   name: 'ftiaxesite.gr',
-  legalName: locale === 'en' ? COMPANY_NAME_EN : COMPANY_NAME_EL,
+  legalName,
   url: siteOrigin,
   telephone: PHONE,
   email: EMAIL,
   description: meta.description,
+  image: `${siteOrigin}/images/home-hero.jpg`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: locale === 'en' ? ADDRESS_EN : ADDRESS_EL,
+    streetAddress: street,
     addressLocality: locale === 'en' ? 'Voula' : 'Βούλα',
     addressCountry: 'GR',
   },
   priceRange: PRICE_FROM,
+  parentOrganization: {'@id': `${siteOrigin}/#organization`},
   makesOffer: {
     '@type': 'Offer',
-    name: locale === 'en' ? 'Website in 48 hours' : 'Ιστοσελίδα σε 48 ώρες',
+    name: offerName,
     price: '490',
     priceCurrency: 'EUR',
     description: meta.description,
+    url: locale === 'en' ? `${siteOrigin}/en/#forma` : `${siteOrigin}/#forma`,
   },
 }
 
 const faqPage = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${siteOrigin}/#faq`,
   mainEntity: faq.items.map((item) => ({
     '@type': 'Question',
-    name: item.q,
+    name: stripHtml(item.q),
     acceptedAnswer: {
       '@type': 'Answer',
-      text: item.a,
+      text: stripHtml(item.a),
     },
   })),
 }
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organization, website, localBusiness, faqPage],
+}
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
-<script type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

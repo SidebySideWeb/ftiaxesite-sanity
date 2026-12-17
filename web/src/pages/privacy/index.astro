@@ -14,12 +14,16 @@ const stubNote =
   locale === 'en'
     ? 'Text pending legal review. This page is a placeholder so footer links do not 404.'
     : 'Κείμενο προς έλεγχο από νομικό. Η σελίδα υπάρχει ώστε τα links του footer να μην δίνουν 404.'
+const description =
+  locale === 'en'
+    ? 'How ftiaxesite.gr collects and uses personal data when you request a website or browse the site.'
+    : 'Πώς το ftiaxesite.gr συλλέγει και χρησιμοποιεί προσωπικά δεδομένα όταν ζητάς ιστοσελίδα ή περιηγείσαι στο site.'
 ---
 
-<BaseLayout title={`${title || stubTitle} | ftiaxesite.gr`}>
+<BaseLayout title={`${title || stubTitle} | ftiaxesite.gr`} description={description}>
   <div class="ftx" id="top">
     <Header />
-    <main class="wrap page-main page-prose">
+    <main id="main" class="wrap page-main page-prose">
       <h1>{title || stubTitle}</h1>
       {
         doc?.body ? (

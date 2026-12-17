@@ -1,11 +1,49 @@
+# ftiaxesite.gr — crawl policy
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /quote/
 
+# Google Ads verification crawlers
 User-agent: AdsBot-Google
 Allow: /
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
 
+# AI / answer-engine crawlers — allow indexing of public marketing content
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
 Sitemap: https://ftiaxesite.gr/sitemap-index.xml
+Sitemap: https://ftiaxesite.gr/sitemap.xml
