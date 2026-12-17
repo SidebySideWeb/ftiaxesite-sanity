@@ -5,10 +5,18 @@ export interface SanitySlug {
 }
 
 export interface SanityImage {
-  readonly asset?: {_ref?: string}
+  readonly asset?: {
+    readonly _ref?: string
+    readonly _id?: string
+    readonly url?: string
+    readonly metadata?: {
+      readonly dimensions?: {readonly width?: number; readonly height?: number}
+    }
+  }
 }
 
 export interface HomePageDoc {
+  readonly _updatedAt?: string
   readonly seoTitle?: LocalizedString
   readonly seoDescription?: LocalizedString
   readonly header?: {
@@ -179,6 +187,7 @@ export interface LegalDocDoc {
 
 export interface PostDoc {
   readonly _id: string
+  readonly _updatedAt?: string
   readonly title?: LocalizedString
   readonly slug?: SanitySlug
   readonly excerpt?: LocalizedString

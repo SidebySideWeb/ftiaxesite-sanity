@@ -7,7 +7,7 @@ import {DEFAULT_LOCALE, localizeHref, type Locale} from '../lib/locale'
 const locale: Locale = Astro.locals.locale ?? DEFAULT_LOCALE
 ---
 
-<BaseLayout title="404 | ftiaxesite.gr" noindex={true}>
+<BaseLayout title="404 | ftiaxesite.gr" robots="noindex, nofollow">
   <div class="ftx" id="top">
     <Header />
     <main id="main" class="wrap page-main">

@@ -7,37 +7,59 @@ Disallow: /quote/
 # Google Ads verification crawlers
 User-agent: AdsBot-Google
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 # AI / answer-engine crawlers — allow indexing of public marketing content
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /api/
+Disallow: /quote/
 
 User-agent: Bytespider
 Disallow: /
@@ -45,5 +67,4 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://ftiaxesite.gr/sitemap-index.xml
 Sitemap: https://ftiaxesite.gr/sitemap.xml

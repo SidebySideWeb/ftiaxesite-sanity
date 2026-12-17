@@ -5,7 +5,7 @@ import Footer from '../../components/ftx/Footer.astro'
 import {PortableText} from 'astro-portabletext'
 import {fetchPostBySlug, imageUrl} from '../../lib/sanity'
 import {buildCanonicalUrl, resolveSiteOrigin} from '../../lib/site-url'
-import {DEFAULT_LOCALE, localizeHref, t, type Locale} from '../../lib/locale'
+import {DEFAULT_LOCALE, t, type Locale} from '../../lib/locale'
 
 export const prerender = false
 
@@ -14,7 +14,7 @@ const slug = Astro.params.slug ?? ''
 const post = await fetchPostBySlug(slug)
 
 if (!post) {
-  return Astro.redirect(localizeHref('/404/', locale))
+  return new Response(null, {status: 404, statusText: 'Not Found'})
 }
 
 const body = (locale === 'en' ? post.body?.en : post.body?.el) ?? post.body?.el ?? post.body?.en ?? []

@@ -13,9 +13,10 @@ const description =
   locale === 'en'
     ? 'Articles on building websites for small businesses in Greece — pricing, timelines, and practical tips from ftiaxesite.gr.'
     : 'Άρθρα για κατασκευή ιστοσελίδων για μικρές επιχειρήσεις στην Ελλάδα — τιμές, χρόνοι παράδοσης και πρακτικές συμβουλές από το ftiaxesite.gr.'
+const noindex = posts.length === 0
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={noindex}>
   <div class="ftx" id="top">
     <Header />
     <main id="main" class="wrap page-main">

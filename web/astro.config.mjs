@@ -77,12 +77,12 @@ export default defineConfig({
     }),
   ],
   trailingSlash: 'always',
+  // Manual: English is shared pages + middleware rewrite (/en/* → /*).
+  // Automatic i18n routing expects src/pages/en/* and returns HTTP 404 for /en/*
+  // even when middleware rewrites and renders the correct content.
   i18n: {
     defaultLocale: 'el',
     locales: ['el', 'en'],
-    routing: {
-      prefixDefaultLocale: false,
-      redirectToDefaultLocale: false,
-    },
+    routing: 'manual',
   },
 })

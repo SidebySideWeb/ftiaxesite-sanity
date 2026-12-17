@@ -2,6 +2,7 @@ const L = '{el, en}'
 
 /** Full ftx homepage singleton. */
 export const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
+  _updatedAt,
   seoTitle${L},
   seoDescription${L},
   header{
@@ -111,7 +112,13 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(order asc){
   liveUrl,
   category${L},
   description${L},
-  screenshot,
+  screenshot{
+    asset->{
+      _id,
+      url,
+      metadata{dimensions{width, height}}
+    }
+  },
   order
 }`
 
@@ -125,6 +132,7 @@ export const LEGAL_DOC_QUERY = `*[_type == "legalDoc" && type == $type][0]{
 
 export const POSTS_QUERY = `*[_type == "post"] | order(publishedAt desc){
   _id,
+  _updatedAt,
   title${L},
   slug,
   excerpt${L},
@@ -136,6 +144,7 @@ export const POSTS_QUERY = `*[_type == "post"] | order(publishedAt desc){
 
 export const POST_BY_SLUG_QUERY = `*[_type == "post" && slug.current == $slug][0]{
   _id,
+  _updatedAt,
   title${L},
   slug,
   excerpt${L},

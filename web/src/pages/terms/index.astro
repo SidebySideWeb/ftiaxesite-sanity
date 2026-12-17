@@ -18,20 +18,27 @@ const description =
   locale === 'en'
     ? 'Terms for ordering a website from ftiaxesite.gr — scope, delivery, payments and ownership.'
     : 'Όροι για παραγγελία ιστοσελίδας από το ftiaxesite.gr — εύρος, παράδοση, πληρωμές και ιδιοκτησία.'
+// TODO(legal): replace placeholder terms copy, then remove noindex and re-add /terms/ to the sitemap.
+const isPlaceholder = true
 ---
 
-<BaseLayout title={`${title || stubTitle} | ftiaxesite.gr`} description={description}>
+<BaseLayout
+  title={`${title || stubTitle} | ftiaxesite.gr`}
+  description={description}
+  noindex={isPlaceholder}
+>
   <div class="ftx" id="top">
     <Header />
     <main id="main" class="wrap page-main page-prose">
       <h1>{title || stubTitle}</h1>
       {
-        doc?.body ? (
+        doc?.body && !isPlaceholder ? (
           <div class="legal-body" style="white-space: pre-wrap; margin-top: 24px; line-height: 1.7">
             {t(doc.body, locale)}
           </div>
         ) : (
           <p style="margin-top: 24px; padding: 16px; border: 2px solid var(--mist, #d7dedb); border-radius: 10px">
+            {/* TODO(legal): write real terms — do not invent legal text. */}
             {stubNote}
           </p>
         )

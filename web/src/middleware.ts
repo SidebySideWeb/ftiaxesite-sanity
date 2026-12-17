@@ -7,15 +7,18 @@ const securityHeaders = buildSecurityHeaders()
 const LOCALE_HEADER = 'x-ftiaxesite-locale'
 const PATH_HEADER = 'x-ftiaxesite-public-path'
 
+function withSecurityHeaders(response: Response): Response {
+  for (const [name, value] of Object.entries(securityHeaders)) {
+    response.headers.set(name, value)
+  }
+  return response
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const {pathname} = context.url
 
   if (pathname === '/en') {
-    const redirect = context.redirect('/en/', 301)
-    for (const [name, value] of Object.entries(securityHeaders)) {
-      redirect.headers.set(name, value)
-    }
-    return redirect
+    return withSecurityHeaders(context.redirect('/en/', 301))
   }
 
   const headerLocale = context.request.headers.get(LOCALE_HEADER)
@@ -29,24 +32,33 @@ export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.homeContent = home
 
   const respond = async () => {
-    let response: Response
+    // English URLs share the unprefixed pages via rewrite.
     if (locale === 'en' && !headerLocale) {
       const target = stripLocalePrefix(pathname)
       const rewriteUrl = new URL(target + context.url.search, context.url)
       const headers = new Headers(context.request.headers)
       headers.set(LOCALE_HEADER, 'en')
       headers.set(PATH_HEADER, pathname)
-      response = await context.rewrite(
+      const rewritten = await context.rewrite(
         new Request(rewriteUrl, {method: context.request.method, headers}),
       )
-    } else {
-      response = await next()
+      // Keep real 404s for unknown /en/... paths; force 200 when the target exists.
+      if (rewritten.status === 404) {
+        return withSecurityHeaders(rewritten)
+      }
+      if (rewritten.status !== 200) {
+        return withSecurityHeaders(
+          new Response(rewritten.body, {
+            status: 200,
+            statusText: 'OK',
+            headers: rewritten.headers,
+          }),
+        )
+      }
+      return withSecurityHeaders(rewritten)
     }
 
-    for (const [name, value] of Object.entries(securityHeaders)) {
-      response.headers.set(name, value)
-    }
-    return response
+    return withSecurityHeaders(await next())
   }
 
   return runWithHomeContent(home, respond)
